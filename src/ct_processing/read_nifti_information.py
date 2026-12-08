@@ -6,7 +6,7 @@ from pathlib import Path
 import nibabel
 import pandas as pd
 
-from src.datasets.structure import DatasetStructure
+from ct_processing.datasets.structure import DatasetStructure
 
 ALL_NIFTI_HEADERS_FILE = Path('all_nifti_headers.pkl')
 NIFTI_SELECTION_FILES = [

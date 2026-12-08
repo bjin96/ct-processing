@@ -1,6 +1,6 @@
 from enum import Enum
 
-from src.datasets.structure import Ist3DatasetStructure, Mss3DatasetStructure, RotterdamTraumaDatasetStructure
+from ct_processing.datasets.structure import Ist3DatasetStructure, Mss3DatasetStructure, RotterdamTraumaDatasetStructure
 
 
 class CtDatasets(Enum):

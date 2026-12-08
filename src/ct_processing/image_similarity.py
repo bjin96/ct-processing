@@ -6,12 +6,12 @@ from skimage.metrics import structural_similarity
 from nilearn import image
 import nibabel as nib
 
-from src.datasets.structure import DatasetStructure
-from src.read_nifti_information import NIFTI_SELECTION_FILES
-from src.scan_completeness import path_for_templates_pickle
+from ct_processing.datasets.structure import DatasetStructure
+from ct_processing.read_nifti_information import NIFTI_SELECTION_FILES
+from ct_processing.scan_completeness import path_for_templates_pickle
 
 
-# from src.plotting.plot_co_registrations import plot_co_registration_interactive
+# from ct_processing.plotting.plot_co_registrations import plot_co_registration_interactive
 
 
 def compare_image_similarity(image_path1, image_path2, ssim_image_path=None):

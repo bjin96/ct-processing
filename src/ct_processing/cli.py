@@ -1,6 +1,6 @@
 import click
 
-from src.commands import convert_dcm_to_nifti, read_nifti_information, clean_nifti_information, \
+from ct_processing.commands import convert_dcm_to_nifti, read_nifti_information, clean_nifti_information, \
     filter_nifti_information, determine_patient_age_group, create_dcm_folder_list, register_to_template, \
     check_registration, calculate_scan_completeness, invert_registration_matrices, create_image_series_roi_masks, \
     create_rois, control_similarity_to_template, control_low_similarity_series, control_superimposed_series, \
@@ -12,7 +12,7 @@ def cli():
     pass
 
 
-if __name__ == '__main__':
+def main():
     cli.add_command(convert_dcm_to_nifti)
     cli.add_command(read_nifti_information)
     cli.add_command(clean_nifti_information)

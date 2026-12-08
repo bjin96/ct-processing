@@ -5,8 +5,8 @@ from typing import List
 
 import pandas as pd
 
-from src.read_nifti_information import NIFTI_SELECTION_FILES
-from src.region_of_interest_definition import RegionOfInterest
+from ct_processing.read_nifti_information import NIFTI_SELECTION_FILES
+from ct_processing.region_of_interest_definition import RegionOfInterest
 
 
 def write_dataset_json(

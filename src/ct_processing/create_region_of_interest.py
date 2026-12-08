@@ -7,13 +7,13 @@ import numpy as np
 import pandas as pd
 from nilearn import image
 
-from src.ct_windowing import DEFAULT_CT_RANGE
-from src.read_annotation_file import filter_annotation_mask
-from src.datasets.structure import DatasetStructure
-from src.read_nifti_information import _add_voxel_size, NIFTI_SELECTION_FILES
-from src.co_registration import apply_list_of_matrices
-from src.ct_windowing import binarize_ct_scan
-from src.region_of_interest_definition import REGION_OF_INTEREST_SIZE, RegionOfInterest, get_template_roi_regions
+from ct_processing.ct_windowing import DEFAULT_CT_RANGE
+from ct_processing.read_annotation_file import filter_annotation_mask
+from ct_processing.datasets.structure import DatasetStructure
+from ct_processing.read_nifti_information import _add_voxel_size, NIFTI_SELECTION_FILES
+from ct_processing.co_registration import apply_list_of_matrices
+from ct_processing.ct_windowing import binarize_ct_scan
+from ct_processing.region_of_interest_definition import REGION_OF_INTEREST_SIZE, RegionOfInterest, get_template_roi_regions
 
 
 def create_annotation_region_of_interest(

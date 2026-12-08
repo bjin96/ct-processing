@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.create_region_of_interest import select_regions_of_interest
-from src.datasets.structure import DatasetStructure
-from src.determine_patient_orientation import get_patient_orientation, PatientOrientation
-from src.read_nifti_information import get_nifti_headers, NIFTI_SELECTION_FILES
+from ct_processing.create_region_of_interest import select_regions_of_interest
+from ct_processing.datasets.structure import DatasetStructure
+from ct_processing.determine_patient_orientation import get_patient_orientation, PatientOrientation
+from ct_processing.read_nifti_information import get_nifti_headers, NIFTI_SELECTION_FILES
 
 NON_INFORMATIVE_NIFTI_COLUMNS = [
     'ConversionSoftware',

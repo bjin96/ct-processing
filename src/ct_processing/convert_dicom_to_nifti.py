@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 
 import nibabel as nib
 
-from src.call_command_line import call_command_line_verbose
-from src.datasets.structure import DatasetStructure
+from ct_processing.call_command_line import call_command_line_verbose
+from ct_processing.datasets.structure import DatasetStructure
 
 
 def anonymise_study_time_with_gdcmanon(

@@ -3,11 +3,11 @@ import shutil
 from pathlib import Path
 from typing import Dict, List
 
-from src.ct_kernel_harmonization import harmonize_kernel_ct_scan
-from src.create_region_of_interest import create_region_of_interest, create_annotation_region_of_interest, \
+from ct_processing.ct_kernel_harmonization import harmonize_kernel_ct_scan
+from ct_processing.create_region_of_interest import create_region_of_interest, create_annotation_region_of_interest, \
     run_function_for_list
-from src.ct_windowing import DEFAULT_CT_RANGE, window_ct_scan
-from src.region_of_interest_definition import RegionOfInterest
+from ct_processing.ct_windowing import DEFAULT_CT_RANGE, window_ct_scan
+from ct_processing.region_of_interest_definition import RegionOfInterest
 
 
 def create_ica_roi_dataset(

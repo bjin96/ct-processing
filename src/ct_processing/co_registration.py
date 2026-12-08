@@ -6,9 +6,9 @@ from typing import List
 
 import pandas as pd
 
-from src.call_command_line import call_command_line_verbose
-from src.datasets.structure import DatasetStructure
-from src.read_nifti_information import NIFTI_SELECTION_FILES
+from ct_processing.call_command_line import call_command_line_verbose
+from ct_processing.datasets.structure import DatasetStructure
+from ct_processing.read_nifti_information import NIFTI_SELECTION_FILES
 
 
 def run_register_to_template(

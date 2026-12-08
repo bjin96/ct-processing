@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 from nilearn import image
 
-from src.datasets.structure import DatasetStructure
-from src.read_nifti_information import NIFTI_SELECTION_FILES
+from ct_processing.datasets.structure import DatasetStructure
+from ct_processing.read_nifti_information import NIFTI_SELECTION_FILES
 
 
 def calculate_completeness(image_path):

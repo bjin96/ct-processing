@@ -7,8 +7,8 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from nilearn import plotting
 
-from src.datasets.structure import DatasetStructure
-from src.create_completeness_groups import CompletenessGroup
+from ct_processing.datasets.structure import DatasetStructure
+from ct_processing.create_completeness_groups import CompletenessGroup
 
 
 def plot_histogram(

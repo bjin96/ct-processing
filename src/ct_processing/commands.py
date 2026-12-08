@@ -3,20 +3,20 @@ from typing import List, Tuple
 
 import click
 
-from src.create_nnunet_dataset import create_ica_roi_dataset
-from src.region_of_interest_definition import RegionOfInterest
-from src.completeness_group_similarity import plot_all_group_similarities
-from src.co_registration import run_register_to_template, run_invert_registration_matrices
-from src.convert_dicom_to_nifti import convert_all_dcms_to_niftis
-from src.create_completeness_groups import create_completeness_groups
-from src.create_region_of_interest import apply_transformation_matrices_to_roi, run_create_region_of_interests
-from src.datasets.datasets import CtDatasets, dataset_to_structure
-from src.image_similarity import calculate_template_similarity
-from src.nifti_selection import clean_nifti_info, filter_nifti_files, check_registration_files, \
+from ct_processing.create_nnunet_dataset import create_ica_roi_dataset
+from ct_processing.region_of_interest_definition import RegionOfInterest
+from ct_processing.completeness_group_similarity import plot_all_group_similarities
+from ct_processing.co_registration import run_register_to_template, run_invert_registration_matrices
+from ct_processing.convert_dicom_to_nifti import convert_all_dcms_to_niftis
+from ct_processing.create_completeness_groups import create_completeness_groups
+from ct_processing.create_region_of_interest import apply_transformation_matrices_to_roi, run_create_region_of_interests
+from ct_processing.datasets.datasets import CtDatasets, dataset_to_structure
+from ct_processing.image_similarity import calculate_template_similarity
+from ct_processing.nifti_selection import clean_nifti_info, filter_nifti_files, check_registration_files, \
     manual_superimpose_check_results, manual_low_similarity_check_results, select_scans_with_at_least_one_roi
-from src.read_nifti_information import read_json_sidecar_files, read_nifti_headers
-from src.scan_completeness import run_calculate_completeness
-from src.create_dataset_json import write_dataset_json
+from ct_processing.read_nifti_information import read_json_sidecar_files, read_nifti_headers
+from ct_processing.scan_completeness import run_calculate_completeness
+from ct_processing.create_dataset_json import write_dataset_json
 
 
 @click.command()
