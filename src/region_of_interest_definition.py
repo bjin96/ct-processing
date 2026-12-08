@@ -57,6 +57,11 @@ BASILAR_ARTERY_ROI = RegionOfInterestDefinition(
     z_min=26,
     z_max=62
 )
+# These are coordinates for the 0.5^3mm space.
+# ROI center in that space is: (91, 131, 44)
+# 96 * 0.44 / 0.5 = 84, 32 * 1 / 0.5 = 64
+# With ViT roi center = (103, 149, 50)
+# Mirroring ViT roi would be 91±84/2 = (86, 170), 131±84/2 = (130, 214), 44±64/2 = (36, 100)
 ICA_CAVERNOUS_SEGMENT = RegionOfInterestDefinition(
     x_min=68,
     x_max=114,
