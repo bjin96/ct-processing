@@ -3,7 +3,7 @@ from typing import List, Tuple
 
 import click
 
-from ct_processing.create_nnunet_dataset import create_ica_roi_dataset
+from ct_processing.create_nnunet_dataset import create_ica_roi_dataset, create_nnunet_from_preprocessed
 from ct_processing.region_of_interest_definition import RegionOfInterest
 from ct_processing.completeness_group_similarity import plot_all_group_similarities
 from ct_processing.co_registration import run_register_to_template, run_invert_registration_matrices
@@ -39,6 +39,10 @@ def read_nifti_information(
         base_path: Path,
         dataset: str,
 ):
+    _read_nifti_information(base_path, dataset)
+
+
+def _read_nifti_information(base_path: Path, dataset: str):
     dataset = CtDatasets(dataset)
     dataset_folder_structure = dataset_to_structure[dataset]
 
@@ -73,6 +77,10 @@ def filter_nifti_information(
         base_path: Path,
         dataset: str
 ):
+    _filter_nifti_information(base_path, dataset)
+
+
+def _filter_nifti_information(base_path: Path, dataset: str):
     dataset = CtDatasets(dataset)
     dataset_folder_structure = dataset_to_structure[dataset]
 
@@ -86,13 +94,22 @@ def filter_nifti_information(
 @click.option('--clinical_information_file_path', required=True, type=click.Path(path_type=Path))
 @click.option('--base_path', required=True, type=click.Path(path_type=Path))
 @click.option('--age_bin', required=False, multiple=True, type=click.FLOAT, default=[72.5],
-              help='Thresholds between age groups. Important age templates from different ages are used.')
+              help='Thresholds between age groups. Imported age templates from different ages are used.')
 @click.option('--dataset', required=True, type=click.Choice([d.name.lower() for d in CtDatasets]))
 def determine_patient_age_group(
         clinical_information_file_path: Path,
         base_path: Path,
         age_bin: List[float],
         dataset: str
+):
+    _determine_patient_age_group(base_path, clinical_information_file_path, dataset, age_bin)
+
+
+def _determine_patient_age_group(
+        base_path: Path,
+        clinical_information_file_path: Path,
+        dataset: str,
+        age_bin: list[float | int] = [72.5],
 ):
     age_bins = [0, *sorted(age_bin), float('inf')]
 
@@ -115,6 +132,10 @@ def create_dcm_folder_list(
         base_path: Path,
         dataset: str
 ):
+    _create_dcm_folder_list(base_path, dataset, dicom_directory)
+
+
+def _create_dcm_folder_list(base_path: Path, dataset: str, dicom_directory: Path):
     dataset = CtDatasets(dataset)
     dataset_folder_structure = dataset_to_structure[dataset]
 
@@ -131,6 +152,10 @@ def register_to_template(
         base_path: Path,
         dataset: str
 ):
+    _register_to_template(base_path, dataset)
+
+
+def _register_to_template(base_path: Path, dataset: str):
     dataset_structure = dataset_to_structure[CtDatasets(dataset)]
     run_register_to_template(
         base_path=base_path,
@@ -145,6 +170,10 @@ def invert_registration_matrices(
         base_path: Path,
         dataset: str
 ):
+    _invert_registration_matrices(base_path, dataset)
+
+
+def _invert_registration_matrices(base_path: Path, dataset: str):
     dataset_structure = dataset_to_structure[CtDatasets(dataset)]
     run_invert_registration_matrices(
         base_path=base_path,
@@ -159,6 +188,10 @@ def check_registration(
         base_path: Path,
         dataset: str
 ):
+    _check_registration(base_path, dataset)
+
+
+def _check_registration(base_path: Path, dataset: str):
     dataset_structure = dataset_to_structure[CtDatasets(dataset)]
 
     check_registration_files(
@@ -174,6 +207,10 @@ def calculate_scan_completeness(
         base_path: Path,
         dataset: str
 ):
+    _calculate_scan_completeness(base_path, dataset)
+
+
+def _calculate_scan_completeness(base_path: Path, dataset: str):
     dataset_structure = dataset_to_structure[CtDatasets(dataset)]
 
     completeness_information_files = run_calculate_completeness(
@@ -200,6 +237,10 @@ def control_similarity_to_template(
         inspect_percentage: float,
         automate: bool,
 ):
+    _control_similarity_to_template(automate, base_path, dataset, inspect_percentage)
+
+
+def _control_similarity_to_template(automate: bool, base_path: Path, dataset: str, inspect_percentage: float | int):
     dataset_structure = dataset_to_structure[CtDatasets(dataset)]
 
     calculate_template_similarity(
@@ -222,6 +263,10 @@ def control_low_similarity_series(
         base_path: Path,
         dataset: str
 ):
+    _control_low_similarity_series(base_path, dataset)
+
+
+def _control_low_similarity_series(base_path: Path, dataset: str):
     dataset_structure = dataset_to_structure[CtDatasets(dataset)]
 
     manual_low_similarity_check_results(
@@ -277,6 +322,10 @@ def check_contains_roi(
         base_path: Path,
         dataset: str
 ):
+    _check_contains_roi(base_path, dataset)
+
+
+def _check_contains_roi(base_path: Path, dataset: str):
     dataset_structure = dataset_to_structure[CtDatasets(dataset)]
     select_scans_with_at_least_one_roi(
         base_path,
@@ -292,6 +341,10 @@ def create_dataset_json(
         base_path: Path,
         region_of_interest: Tuple[str]
 ):
+    _create_dataset_json(base_path, region_of_interest)
+
+
+def _create_dataset_json(base_path: Path, region_of_interest: tuple[str]):
     regions_of_interest = [RegionOfInterest(roi) for roi in region_of_interest]
     write_dataset_json(
         regions_of_interest=regions_of_interest,
@@ -320,4 +373,51 @@ def create_nnunet_dataset_from_preprocessed(
 @click.command()
 def create_nnunet_dataset():
     create_ica_roi_dataset()
+
+
+@click.command()
+@click.option('--base_path', required=True, type=click.Path(path_type=Path))
+@click.option('--dicom_directory', required=True, type=click.Path(path_type=Path))
+@click.option('--dataset', required=True, type=click.Choice([d.name.lower() for d in CtDatasets]))
+@click.option('--clinical_information_file_path', required=True, type=click.Path(path_type=Path))
+@click.option('--distinguish_left_right', required=False, default=False, type=click.BOOL,)
+def run_full_pipeline(
+        base_path: Path,
+        dicom_directory: Path,
+        dataset: str,
+        clinical_information_file_path: Path,
+        distinguish_left_right: bool
+):
+    print(f'Running the full pipeline with: \n{base_path=}\n{dicom_directory=}\n{dataset}\n{clinical_information_file_path=}')
+    print(f'Creating list of DICOM folders in: {base_path}...')
+    _create_dcm_folder_list(base_path, dataset, dicom_directory)
+    print('Converting DICOM to NIfTI...')
+    convert_all_dcms_to_niftis(base_path, dicom_directory)
+    print('Reading NIfTI information...')
+    _read_nifti_information(base_path, dataset)
+    print('Cleaning NIfTI information...')
+    clean_nifti_info(base_path)
+    print('Filtering NIfTI information...')
+    _filter_nifti_information(base_path, dataset)
+    print('Determining patient age group...')
+    _determine_patient_age_group(base_path, clinical_information_file_path, dataset)
+    print('Registering to template...')
+    _register_to_template(base_path, dataset)
+    print('Checking registration...')
+    _check_registration(base_path, dataset)
+    print('Inverting registration matrices...')
+    _invert_registration_matrices(base_path, dataset)
+    print('Calculating scan completeness...')
+    _calculate_scan_completeness(base_path, dataset)
+    print('Controlling low similarity image series...')
+    _control_low_similarity_series(base_path, dataset)
+    print('Controlling superimposed image series...')
+    manual_superimpose_check_results(base_path)
+    print('Creating image series region of interest masks...')
+    apply_transformation_matrices_to_roi(base_path, distinguish_left_right)
+    print('Creating regions of interest...')
+    run_create_region_of_interests(base_path)
+    print('Cheking if image series contained region of interest...')
+    _check_contains_roi(base_path, dataset)
+    print('Done.')
 

@@ -236,7 +236,8 @@ class Mss3DatasetStructure(DatasetStructure):
 
     @classmethod
     def get_dicom_folders(cls, dicom_directory: Path):
-        patients_folders = [p for p in dicom_directory.iterdir() if p.is_dir()]
+        patients_folders = [p for p in dicom_directory.iterdir() if p.is_dir() and str(p.name).startswith('MSS3_ED')]
+        print(f'Found {len(patients_folders)} DICOM folders.')
         image_series = []
         for patient_folder in patients_folders:
             data_folder = patient_folder / 'CT'
