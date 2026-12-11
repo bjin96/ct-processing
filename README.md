@@ -15,7 +15,7 @@ separate image series for the skull base and the skull vault)
 
 ## Installation
 
-Apart from the dependencies listed in `requirements.txt`, parts of the code rely on:
+Apart from the dependencies listed in `pyprojct.toml`, parts of the code rely on:
 * [FLIRT
 (FMRIB's Linear Image Registration Tool)](https://fsl.fmrib.ox.ac.uk/fsl/docs/registration/flirt/index.html). In particular, we've used FLIRT 6.0 (other major versions may require adapting the calls to
 FLIRT).
@@ -38,7 +38,15 @@ micromamba install -c conda-forge -c https://fsl.fmrib.ox.ac.uk/fsldownloads/fsl
 micromamba env config vars set FSLOUTPUTTYPE=NIFTI_GZ
 
 # Install python dependencies
-pip install -r requirements.txt
+uv sync
+```
+
+### Docker
+
+You can also run the pipeline with docker:
+
+```bash
+docker build -t bjin96/ct-processing .
 ```
 
 ## Other Setup
@@ -66,15 +74,39 @@ For our purpose we defined regions of interest on [these templates](https://doi.
 around intracranial major arteries. Our regions of interest can be found [here](https://doi.org/10.7488/ds/7765).
 The templates and regions can easily be exchanged for a different task. 
 
-You will also need to subclass the src.datasets.structure.DatasetStructure to provide information about the dataset
-structure. There are multiple examples in the file to help with this.
+You will also need to subclass the ct_processing.datasets.structure.DatasetStructure to provide information about the
+dataset structure and declare the dataset structure in ct_processing.datasets.datasets. There are multiple examples in
+the files to help with this.
 
 ## Run the Tool
 
-To execute the tool, run `python run.py [COMMAND] [OPTIONS]`. You can check out the available commands with
-`python run.py --help` and see the required and optional arguments with `python run.py [COMMAND] --help`. An example
-bash script to run the full pipeline (in a SLURM-managed environment) is provided in
-`./example_execution/full_pipeline.sh`.
+To execute the tool, run `ct-processing [COMMAND] [OPTIONS]`. You can check out the available commands with
+`ct-processing --help` and see the required and optional arguments with `ct-processing [COMMAND] --help`. E.g. to run
+the full pipeline:
+
+```bash
+ct-processsing run-full-pipeline \
+  --base_path="/path/to/folder/for/pipeline/outputs"
+  --dicom_directory="/path/to/the/dicom/folders"
+  --dataset="<dataset_name>" # As named in ct_processing.datasets.datasets
+  --clinical_information_file_path="/path/to/clinical_information/information.xlsx" # File reading as defined in ct_processing.datasets.structure.DatasetStructure
+```
+
+Or with the docker container:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" \
+  -v "/path/to/folder/for/pipeline/outputs:/base_path" \
+  # Read-only
+  -v "/path/to/the/dicom/folders:/dicom_folder:ro"  \
+  # Read-only
+  -v "/path/to/clinical_information:/clinical_information:ro" \
+  bjin96/ct-processing run-full-pipeline \
+    --base_path="/base_path" \
+    --dicom_directory="/dicom_folder" \
+    --dataset="<dataset_name>" \
+    --clinical_information_file_path="/clinical_information/information.xlsx"
+```
 
 ### Overview of the Pipeline
 
