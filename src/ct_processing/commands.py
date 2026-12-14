@@ -383,6 +383,8 @@ def create_nnunet_dataset():
 @click.option('--distinguish_left_right', is_flag=True, type=click.BOOL)
 @click.option('--inspect_percentage', required=False, type=click.FLOAT, default=0.05)
 @click.option('--automate', is_flag=True, type=click.BOOL)
+@click.option('--region_of_interest', multiple=True, required=True,
+              type=click.Choice([roi.value for roi in RegionOfInterest]), default=(RegionOfInterest.CAROTID.value,))
 def run_full_pipeline(
         base_path: Path,
         dicom_directory: Path,
@@ -390,7 +392,8 @@ def run_full_pipeline(
         clinical_information_file_path: Path,
         distinguish_left_right: bool,
         inspect_percentage: float,
-        automate_similarity_check: bool
+        automate_similarity_check: bool,
+        region_of_interest: tuple[str],
 ):
     print(f'Running the full pipeline with: \n{base_path=}\n{dicom_directory=}\n{dataset}\n{clinical_information_file_path=}')
     print(f'Creating list of DICOM folders in: {base_path}...')
@@ -425,10 +428,12 @@ def run_full_pipeline(
     print('Controlling superimposed image series...')
     manual_superimpose_check_results(base_path)
     print('Creating image series region of interest masks...')
-    apply_transformation_matrices_to_roi(base_path, distinguish_left_right)
+    apply_transformation_matrices_to_roi(base_path, distinguish_left_right=distinguish_left_right)
     print('Creating regions of interest...')
-    run_create_region_of_interests(base_path)
+    run_create_region_of_interests(base_path, distinguish_left_right=distinguish_left_right)
     print('Checking if image series contained region of interest...')
     _check_contains_roi(base_path, dataset)
+    print('Write dataset.json')
+    _create_dataset_json(base_path=base_path, region_of_interest=region_of_interest)
     print('Done.')
 
