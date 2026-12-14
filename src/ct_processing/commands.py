@@ -229,7 +229,7 @@ def _calculate_scan_completeness(base_path: Path, dataset: str):
 @click.option('--base_path', required=True, type=click.Path(path_type=Path))
 @click.option('--dataset', required=True, type=click.Choice([d.name.lower() for d in CtDatasets]))
 @click.option('--inspect_percentage', required=False, type=click.FLOAT, default=0.05)
-@click.option('--automate', required=False, type=click.BOOL, default=False,
+@click.option('--automate', is_flag=True, type=click.BOOL,
               help='Automatically filter the worst 5% of registrations and registrations that are suspected to have failed.')
 def control_similarity_to_template(
         base_path: Path,
@@ -285,7 +285,7 @@ def control_superimposed_series(
 
 @click.command()
 @click.option('--base_path', required=True, type=click.Path(path_type=Path))
-@click.option('--distinguish_left_right', required=False, default=False, type=click.BOOL,)
+@click.option('--distinguish_left_right', is_flag=True, type=click.BOOL)
 def create_image_series_roi_masks(
         base_path: Path,
         distinguish_left_right: bool
@@ -295,7 +295,7 @@ def create_image_series_roi_masks(
 
 @click.command()
 @click.option('--base_path', required=True, type=click.Path(path_type=Path))
-@click.option('--distinguish_left_right', required=False, default=False, type=click.BOOL,)
+@click.option('--distinguish_left_right', is_flag=True, type=click.BOOL)
 def create_rois(
         base_path: Path,
         distinguish_left_right: bool
@@ -380,13 +380,17 @@ def create_nnunet_dataset():
 @click.option('--dicom_directory', required=True, type=click.Path(path_type=Path))
 @click.option('--dataset', required=True, type=click.Choice([d.name.lower() for d in CtDatasets]))
 @click.option('--clinical_information_file_path', required=True, type=click.Path(path_type=Path))
-@click.option('--distinguish_left_right', required=False, default=False, type=click.BOOL,)
+@click.option('--distinguish_left_right', is_flag=True, type=click.BOOL)
+@click.option('--inspect_percentage', required=False, type=click.FLOAT, default=0.05)
+@click.option('--automate', is_flag=True, type=click.BOOL)
 def run_full_pipeline(
         base_path: Path,
         dicom_directory: Path,
         dataset: str,
         clinical_information_file_path: Path,
-        distinguish_left_right: bool
+        distinguish_left_right: bool,
+        inspect_percentage: float,
+        automate_similarity_check: bool
 ):
     print(f'Running the full pipeline with: \n{base_path=}\n{dicom_directory=}\n{dataset}\n{clinical_information_file_path=}')
     print(f'Creating list of DICOM folders in: {base_path}...')
@@ -409,6 +413,13 @@ def run_full_pipeline(
     _invert_registration_matrices(base_path, dataset)
     print('Calculating scan completeness...')
     _calculate_scan_completeness(base_path, dataset)
+    print('Calculating similarity to template...')
+    _control_similarity_to_template(
+        automate=automate_similarity_check,
+        base_path=base_path,
+        dataset='dataset',
+        inspect_percentage=inspect_percentage
+    )
     print('Controlling low similarity image series...')
     _control_low_similarity_series(base_path, dataset)
     print('Controlling superimposed image series...')

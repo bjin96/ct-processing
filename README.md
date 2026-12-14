@@ -43,7 +43,7 @@ uv sync
 
 ### Docker
 
-You can also run the pipeline with docker:
+You can also build the pipeline with docker:
 
 ```bash
 docker build -t bjin96/ct-processing .
