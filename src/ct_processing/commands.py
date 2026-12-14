@@ -428,7 +428,7 @@ def run_full_pipeline(
     apply_transformation_matrices_to_roi(base_path, distinguish_left_right)
     print('Creating regions of interest...')
     run_create_region_of_interests(base_path)
-    print('Cheking if image series contained region of interest...')
+    print('Checking if image series contained region of interest...')
     _check_contains_roi(base_path, dataset)
     print('Done.')
 
