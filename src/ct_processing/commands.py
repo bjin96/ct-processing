@@ -385,6 +385,8 @@ def create_nnunet_dataset():
 @click.option('--automate', is_flag=True, type=click.BOOL)
 @click.option('--region_of_interest', multiple=True, required=True,
               type=click.Choice([roi.value for roi in RegionOfInterest]), default=(RegionOfInterest.CAROTID.value,))
+@click.option('--continue_after_manual_check', is_flag=True, type=click.BOOL)
+@click.option('--run_to_manual_check', is_flag=True, type=click.BOOL, default=True)
 def run_full_pipeline(
         base_path: Path,
         dicom_directory: Path,
@@ -394,35 +396,44 @@ def run_full_pipeline(
         inspect_percentage: float,
         automate_similarity_check: bool,
         region_of_interest: tuple[str],
+        continue_after_similarity_check: bool,
+        run_to_manual_check: bool,
 ):
-    print(f'Running the full pipeline with: \n{base_path=}\n{dicom_directory=}\n{dataset}\n{clinical_information_file_path=}')
-    print(f'Creating list of DICOM folders in: {base_path}...')
-    _create_dcm_folder_list(base_path, dataset, dicom_directory)
-    print('Converting DICOM to NIfTI...')
-    convert_all_dcms_to_niftis(base_path, dicom_directory)
-    print('Reading NIfTI information...')
-    _read_nifti_information(base_path, dataset)
-    print('Cleaning NIfTI information...')
-    clean_nifti_info(base_path)
-    print('Filtering NIfTI information...')
-    _filter_nifti_information(base_path, dataset)
-    print('Determining patient age group...')
-    _determine_patient_age_group(base_path, clinical_information_file_path, dataset)
-    print('Registering to template...')
-    _register_to_template(base_path, dataset)
-    print('Checking registration...')
-    _check_registration(base_path, dataset)
-    print('Inverting registration matrices...')
-    _invert_registration_matrices(base_path, dataset)
-    print('Calculating scan completeness...')
-    _calculate_scan_completeness(base_path, dataset)
-    print('Calculating similarity to template...')
-    _control_similarity_to_template(
-        automate=automate_similarity_check,
-        base_path=base_path,
-        dataset='dataset',
-        inspect_percentage=inspect_percentage
-    )
+    if not continue_after_similarity_check:
+        print(f'Running the full pipeline with: \n{base_path=}\n{dicom_directory=}\n{dataset}\n{clinical_information_file_path=}')
+        print(f'Creating list of DICOM folders in: {base_path}...')
+        _create_dcm_folder_list(base_path, dataset, dicom_directory)
+        print('Converting DICOM to NIfTI...')
+        convert_all_dcms_to_niftis(base_path, dicom_directory)
+        print('Reading NIfTI information...')
+        _read_nifti_information(base_path, dataset)
+        print('Cleaning NIfTI information...')
+        clean_nifti_info(base_path)
+        print('Filtering NIfTI information...')
+        _filter_nifti_information(base_path, dataset)
+        print('Determining patient age group...')
+        _determine_patient_age_group(base_path, clinical_information_file_path, dataset)
+        print('Registering to template...')
+        _register_to_template(base_path, dataset)
+        print('Checking registration...')
+        _check_registration(base_path, dataset)
+        print('Inverting registration matrices...')
+        _invert_registration_matrices(base_path, dataset)
+        print('Calculating scan completeness...')
+        _calculate_scan_completeness(base_path, dataset)
+        print('Calculating similarity to template...')
+        _control_similarity_to_template(
+            automate=automate_similarity_check,
+            base_path=base_path,
+            dataset='dataset',
+            inspect_percentage=inspect_percentage
+        )
+        if run_to_manual_check:
+            print('Stopping to allow for manual checking of similarities and superimposed image series.')
+            return
+    else:
+        print(f'Continuing pipeline after manual checking of similarities and superimposed image series. ')
+
     print('Controlling low similarity image series...')
     _control_low_similarity_series(base_path, dataset)
     print('Controlling superimposed image series...')
