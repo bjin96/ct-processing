@@ -34,3 +34,7 @@ def main():
     cli.add_command(create_nnunet_dataset)
     cli.add_command(run_full_pipeline)
     cli()
+
+
+if __name__ == '__main__':
+    main()

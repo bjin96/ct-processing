@@ -39,7 +39,7 @@ def plot_histogram(
 
     if len(similarity_df) == 0:
         print('Empty similarity dataframe.')
-        return None, None
+        return None, None, None
 
     cutoff_index = round(cutoff_percentage * len(similarity_df))
 
@@ -76,7 +76,7 @@ def plot_histogram(
     plt.savefig(output_path, bbox_inches='tight', dpi=300)
     plt.close()
 
-    return low_ssim_df, high_ssim_df
+    return low_ssim_df, high_ssim_df, similarity_df
 
 
 def plot_example_scans(low_ssim_df, output_path, number=None):
@@ -122,7 +122,7 @@ def plot_histogram_and_lowest_ssim_examples(
     plot_title = completeness_group_name[0] if len(completeness_group_name) == 1 else 'All groups'
     plot_title = plot_title.replace('_', ' ').capitalize()
 
-    low_ssim_df, high_ssim = plot_histogram(
+    low_ssim_df, high_ssim, similarity_df = plot_histogram(
         similarity_df=similarity_df,
         completeness_paths=completeness_paths,
         plot_title=plot_title,
